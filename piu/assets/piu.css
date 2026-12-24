@@ -216,6 +216,12 @@ summary { cursor: pointer; font-weight: 600 }
 .legal :is(h2,h3) + p { margin-top: .75em }
 .legal :is(ul,ol) { padding-left: 1.5em }
 .legal li + li { margin-top: .5em }
+.legal details pre {
+  font: inherit;
+  font-size: .95rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 .legal a, .legal li::marker { color: var(--jade) }
 .table-wrap { overflow-x: auto; margin-block: 1.5rem }
 .legal table { width: 100%; text-align: left; border-collapse: collapse; font-size: .95em }
