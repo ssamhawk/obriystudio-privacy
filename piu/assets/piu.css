@@ -1,0 +1,275 @@
+@font-face {
+  font-family: Fraunces;
+  src: url(Fraunces-Variable.ttf) format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Lexend;
+  src: url(Lexend-Variable.ttf) format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --ink: #003d39;
+  --jade: #086c62;
+  --paper: #fffaf0;
+  --gold: #ffcd46;
+  --line: #c9d2be;
+  --space: clamp(3rem, 6vw, 6rem);
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 clamp(1rem, 1.3vw, 1.18rem)/1.6 Lexend, sans-serif;
+}
+.wrap { width: min(89%, 76rem); margin-inline: auto }
+h1, h2, .brand, figcaption {
+  font: 760 clamp(2.15rem, 4vw, 3.8rem)/1.045 Fraunces, Georgia, serif;
+  font-variation-settings: "SOFT" 45;
+  letter-spacing: -.047em;
+  margin: 0;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(3rem, 5.4vw, 5.4rem); line-height: 1.01 }
+em { color: var(--gold); font-style: normal }
+p { margin: 1.15em 0 0; text-wrap: pretty }
+a { color: inherit; text-underline-offset: .27em; font-weight: 600 }
+button, .button {
+  background: none;
+  color: inherit;
+  font: 600 1rem Lexend, sans-serif;
+  border: 1.5px solid;
+  border-radius: .75rem;
+  padding: .8rem 1.1rem;
+  min-height: 3rem;
+  cursor: pointer;
+}
+:focus-visible { outline: 3px solid #d05b22; outline-offset: 4px }
+.masthead, nav, .brand, footer .wrap, .actions, .gallery-title, .answers, .controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.masthead { padding-block: .95rem }
+.brand { font-size: 2.5rem; gap: .65rem; font-weight: 900; text-decoration: none }
+.brand img { border-radius: 26% }
+nav { gap: clamp(1.3rem, 3.2vw, 3.5rem); font-size: 1rem }
+nav a { text-decoration: none; padding-block: .65rem; font-weight: 500 }
+nav a:hover { text-decoration: underline }
+.cover, footer { background: var(--ink); color: var(--paper) }
+.cover { position: relative; isolation: isolate }
+.intro { width: 47%; padding-block: clamp(3rem, 5.2vw, 5.3rem) }
+.intro p:not(.label) { max-width: 24em; font-size: clamp(1rem, 1.45vw, 1.25rem) }
+.label {
+  color: var(--jade);
+  display: flex;
+  align-items: center;
+  gap: .85em;
+  font: 700 .8rem/1.45 Lexend, sans-serif;
+  letter-spacing: .14em;
+  margin: 0 0 1.15rem;
+  text-transform: uppercase;
+}
+.label::before { content: ""; height: 3px; width: 2.2rem; background: currentColor }
+.cover .label { color: var(--gold) }
+.art {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: min(55%, 56rem);
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent 1%, black 22%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 1%, black 22%);
+}
+.art img {
+  display: block;
+  width: 166%;
+  height: 100%;
+  margin-left: -66%;
+  object-fit: cover;
+  object-position: 57% 50%;
+}
+.actions { justify-content: flex-start; gap: 1.65rem; flex-wrap: wrap; margin-top: 2rem; font-size: 1rem }
+.button {
+  background: var(--gold);
+  color: var(--ink);
+  text-decoration: none;
+  border: 0;
+  padding: 1rem 1.35rem;
+  box-shadow: 0 4px #d28a17;
+}
+.button span { font-size: 1.4rem; margin-left: .55rem; line-height: 1 }
+.button:hover { background: #ffdd77 }
+.spread, .availability, .help {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 6%;
+  padding-block: var(--space);
+}
+.answers, .controls { justify-content: flex-start; gap: .65rem; margin-top: 1.5rem }
+.answers button { letter-spacing: .08em; background: white; box-shadow: 0 3px #bed2be }
+.answers button:hover, .answers button.selected, .controls button:enabled:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.feedback { font-size: 1rem; color: var(--jade); font-weight: 600 }
+.feedback:empty { margin: 0 }
+.sample {
+  background-image: linear-gradient(#10675810 1px, transparent 1px), linear-gradient(90deg,#10675810 1px, transparent 1px);
+  background-size: 2rem 2rem;
+  position: relative;
+  isolation: isolate;
+}
+.sample::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,var(--paper) 46%, transparent 65%),
+    linear-gradient(var(--paper),transparent 14%,transparent 86%,var(--paper));
+  z-index: -1;
+}
+.board {
+  --cell: clamp(3.2rem, 5.2vw, 4.65rem);
+  display: grid;
+  grid-template-columns: 1.75fr repeat(4, 1fr);
+  grid-template-rows: repeat(5, var(--cell));
+  width: calc(5.75 * var(--cell));
+  justify-self: center;
+  color: var(--ink);
+  font-size: calc(.5 * var(--cell));
+  filter: drop-shadow(0 5px 0 #154d4028);
+}
+.board b, .board i, .clue { display: grid; place-items: center; outline: 1.5px solid var(--ink) }
+.board b { grid-column: 4; background: #d3f0e2 }
+.board b:last-child { grid-row: 5 }
+.clue {
+  background: var(--jade);
+  color: white;
+  font-size: calc(.218 * var(--cell));
+  font-weight: 600;
+  line-height: 1.13;
+  text-align: center;
+  position: relative;
+}
+.clue span { position: absolute; font-size: 1.2em; bottom: .1em; right: .3em }
+.down { grid-row: 1; grid-column: 4; width: 200%; justify-self: center }
+.across { grid-row: 4; grid-column: 1 }
+.word { grid-row: 4; grid-column: 2 / span 4; display: grid; grid-template-columns: repeat(4, 1fr) }
+.word i { background: #ffe7a0; font-style: normal; font-weight: 700 }
+.word i:first-child { background: var(--gold) }
+.solved .word i { background: #a4eac6 }
+.gallery { padding-block: var(--space); border-top: 1px solid var(--line) }
+.gallery p { max-width: 45rem }
+.gallery-title { gap: 1rem }
+.controls { margin-top: 0 }
+.controls button { border-radius: 50%; width: 3rem; padding: 0; font-size: 1.4rem }
+.controls button:disabled { opacity: .35; cursor: default }
+#fotos {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: var(--jade) #efe9d9;
+  scrollbar-width: thin;
+  padding: 1.9rem 0 1.25rem;
+}
+#fotos a { flex: 0 0 calc(25% - .9375rem); scroll-snap-align: start }
+#fotos img { display: block; width: 100%; height: auto; border-radius: 1rem }
+.journey { background: #dbefe4 }
+figure {
+  width: 76%;
+  padding: .75rem;
+  background: #fffef9;
+  margin: 1rem auto;
+  transform: rotate(4deg);
+  box-shadow: 0 .45rem 1.5rem #25423724;
+}
+figure img { width: 100%; height: auto; display: block }
+figcaption { font-size: clamp(1.2rem, 2vw, 1.75rem); text-align: center; padding-top: .55rem }
+.availability { grid-template-columns: 2fr 3fr; align-items: start }
+.availability p { margin: 0 0 1rem }
+footer .wrap { gap: 1rem; padding-block: 1.75rem; flex-wrap: wrap; font-size: .95rem }
+footer nav { flex-wrap: wrap; justify-content: start; font-size: .9rem }
+.help { grid-template-columns: 2fr 1fr }
+.help img { display: block; width: 80%; height: auto; justify-self: center }
+.help a { display: inline-block; margin-top: 1.2rem; color: var(--gold); overflow-wrap: anywhere }
+.questions { max-width: 48rem; padding-block: var(--space) }
+.questions h2 { margin-bottom: 2rem }
+details { border-top: 1px solid var(--line); padding-block: 1.2rem }
+details:last-child { border-bottom: 1px solid var(--line) }
+summary { cursor: pointer; font-weight: 600 }
+.legal {
+  max-width: 48rem;
+  padding-block: var(--space);
+  overflow-wrap: anywhere;
+  line-height: 1.75;
+}
+.legal h1 { font-size: clamp(2.3rem, 6vw, 4.65rem) }
+.legal .updated { color: #4a655e; font-size: .95rem; margin-bottom: 2rem }
+.legal h2 { font-size: clamp(1.75rem, 3.2vw, 2.45rem); margin-top: 1.4em; line-height: 1.15 }
+.legal h3 { font-size: 1.18em; margin: 1.7em 0 .45em; line-height: 1.4 }
+.legal :is(h2,h3) + p { margin-top: .75em }
+.legal :is(ul,ol) { padding-left: 1.5em }
+.legal li + li { margin-top: .5em }
+.legal a, .legal li::marker { color: var(--jade) }
+.table-wrap { overflow-x: auto; margin-block: 1.5rem }
+.legal table { width: 100%; text-align: left; border-collapse: collapse; font-size: .95em }
+.legal th, .legal td { padding: .8rem; vertical-align: top; border: 1px solid var(--line) }
+.legal th { background: #dbefe4 }
+@media (prefers-reduced-motion: no-preference) {
+  html, #fotos { scroll-behavior: smooth }
+}
+@media (min-width: 1650px) {
+  .art { right: calc(50% - 51.5rem); mask-image: linear-gradient(90deg, transparent, black 22% 78%, transparent) }
+}
+@media (max-width: 960px) {
+  .intro { width: 50% }
+  .art { width: 50% }
+  #fotos a { flex-basis: calc(33.333% - .834rem) }
+  .actions { gap: 1.15rem }
+  .answers button { padding-inline: .85rem }
+  .board { --cell: 5.8vw }
+}
+@media (max-width: 760px) {
+  .masthead { padding-block: .7rem }
+  .brand { font-size: 2rem; gap: .4rem }
+  .brand img { width: 38px; height: 38px }
+  nav { font-size: .9rem; gap: 1rem }
+  .art { position: static; width: 100%; mask-image: none; -webkit-mask-image: none }
+  .art img { width: 100%; margin: 0; height: auto }
+  .intro { width: 100%; padding-block: 2rem 2.5rem }
+  h1 { font-size: clamp(2.28rem, 8.6vw, 3.5rem) }
+  .intro p:not(.label) { max-width: 32rem }
+  .label { font-size: .73rem; margin-bottom: .85rem }
+  .actions { margin-top: 1.35rem; gap: 1.1rem; font-size: .93rem }
+  .button { padding: .9rem 1rem; font-size: .93rem }
+  .spread, .availability, .help { grid-template-columns: 1fr; gap: 1.75rem }
+  .board { --cell: min(14.5vw, 4.25rem) }
+  .sample::before { background: linear-gradient(var(--paper) 45%, transparent 65%) }
+  .answers { margin-top: 1rem }
+  .gallery-title { align-items: end }
+  .controls { gap: .35rem }
+  .controls button { width: 2.75rem; min-height: 2.75rem }
+  #fotos a { flex-basis: min(74%, 18rem) }
+  figure { width: min(88%, 25rem) }
+  footer nav { row-gap: 0 }
+  .help img { display: none }
+}
+@media (max-width: 440px) {
+  .masthead nav { gap: .8rem; font-size: .82rem }
+  .masthead .brand { font-size: 1.85rem }
+  .masthead .brand img { width: 33px; height: 33px }
+  .answers { gap: .45rem }
+  .answers button { padding-inline: .65rem; font-size: .95rem }
+  .gallery-title { align-items: start; flex-direction: column }
+}
+@media (max-width: 370px) {
+  .masthead nav { gap: .65rem; font-size: .77rem }
+  .masthead .brand img { display: none }
+  .answers button { padding-inline: .5rem; letter-spacing: .03em }
+}
